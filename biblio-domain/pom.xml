@@ -10,4 +10,11 @@
     </parent>
     <artifactId>biblio-domain</artifactId>
     <name>biblio-domain</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+    </dependencies>
 </project>

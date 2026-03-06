@@ -1,0 +1,41 @@
+package org.example.biblio.application;
+
+import org.example.biblio.application.stubs.InMemoryBookStub;
+import org.example.biblio.domain.Book;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+class BookUseCaseBBTest {
+
+    private InMemoryBookStub bookStub;
+    private BookService bookService;
+
+    @BeforeEach
+    void setUp() {
+        bookStub = new InMemoryBookStub();
+        bookService = new BookService(bookStub);
+    }
+
+    @Test
+    void shouldAddBook() {
+        // Act
+        Book book = bookService.ajouterLivre("ISBN-123", "TDD en Java", "Auteur X");
+
+        // Assert
+        assertThat(book.getId()).isNotNull();
+        bookStub.assertContainsBookWithIsbn("ISBN-123");
+    }
+
+    @Test
+    void shouldThrowExceptionIfIsbnExists() {
+        // Arrange
+        bookService.ajouterLivre("ISBN-123", "TDD en Java", "Auteur X");
+
+        // Act & Assert
+        assertThatThrownBy(() -> bookService.ajouterLivre("ISBN-123", "Autre Livre", "Autre Auteur"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+}
