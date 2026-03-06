@@ -156,3 +156,14 @@ sequenceDiagram
     Service-->>Controller: List<Loan>
     Controller-->>Client: 200 OK (JSON List)
 ```
+
+## 3. Stratégie de Tests Existants (Black Box)
+
+La stratégie de test pour la "Boîte Noire" s'écarte de l'isolation extrême classe par classe pour privilégier la validation des comportements fonctionnels (Use Cases) du système :
+
+*   **Tests des Cas d'Utilisation (Use Cases) :** Les tests (ex: `AdherentUseCaseBBTest`, `LoanUseCaseBBTest`) n'utilisent plus de Frameworks comme MockMvc ou Spring Boot Test, mais testent directement l'API Java du couche d'application. Ils instancient et manipulent les véritables services de la couche Application de bout en bout (hormis la base de données réelle).
+*   **Utilisation de "Fakes" (InMemory Stubs) :** Au lieu d'utiliser un framework de mock dynamique comme Mockito, le projet utilise de véritables classes implémentant les Ports Sortants en mémoire (ex: `InMemoryAdherentStub`, `InMemoryBookStub`). Ces "Fakes" simulent le comportement d'une base de données réelle en stockant les entités de manière transparente dans de simples `HashMap`.
+*   **Vérification par l'état (State Verification) :** Contrairement aux tests White Box qui verifient les "interactions" (`verify(mock)`), l'approche Black Box vérifie les conséquences fonctionnelles. Les Stubs exposent d'ailleurs des méthodes d'assertion dédiées (ex: `assertContainsAdherentWithEmail(...)` ou `assertHasActiveLoan(...)`) pour valider les effets de bord d'une opération complèxe en une ligne de code déclarative.
+*   **Bilan de l'approche :**
+    *   **Avantages :** Les tests sont extrêmement résilients. Comme ils testent le *QUOI* (comportement observable) et non le *COMMENT* (l'implémentation détaillée), il est possible de refactorer complètement le code interne sans jamais casser les tests, tant que les contrats des Ports IN/OUT sont respectés. C'est l'essence même de l'Architecture Hexagonale.
+    *   **Inconvénients :** La localisation exacte d'une régression (bug) suite à un échec de test unitaire Black Box requiert un peu plus d'efforts d'investigation qu'en Boîte Blanche, puisque le test englobe plusieurs classes concrètes d'un coup (Services, Entités, Stubs).
