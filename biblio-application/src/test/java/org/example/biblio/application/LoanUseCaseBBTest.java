@@ -5,6 +5,7 @@ import org.example.biblio.application.stubs.InMemoryBookStub;
 import org.example.biblio.application.stubs.InMemoryLoanStub;
 import org.example.biblio.domain.Adherent;
 import org.example.biblio.domain.Book;
+import org.example.biblio.domain.Categorie;
 import org.example.biblio.domain.Loan;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -30,7 +31,7 @@ class LoanUseCaseBBTest {
     void shouldRegisterLoanAndReturn() {
         // Arrange
         Adherent a = adherentStub.save(new Adherent("Bob", "bob@example.com", 30));
-        Book b = bookStub.save(new Book("ISBN-1", "Titre", "Auteur"));
+        Book b = bookStub.save(new Book("ISBN-1", "Titre", "Auteur", Categorie.TOUS_PUBLICS));
 
         // Act - Emprunter
         Loan loan = loanService.emprunter(a.getId(), b.getId());

@@ -6,6 +6,7 @@ import org.example.biblio.application.ports.in.BookUseCase;
 import org.example.biblio.application.ports.in.LoanUseCase;
 import org.example.biblio.domain.Adherent;
 import org.example.biblio.domain.Book;
+import org.example.biblio.domain.Categorie;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -28,9 +29,9 @@ public class DataSeeder implements CommandLineRunner {
         Adherent a2 = adherentUseCase.inscrire("Bob", "bob@example.com", 30);
 
         // 2. Books
-        Book b1 = bookUseCase.ajouterLivre("ISBN-1", "Introduction to TDD", "Kent Beck");
-        Book b2 = bookUseCase.ajouterLivre("ISBN-2", "Domain Driven Design", "Eric Evans");
-        Book b3 = bookUseCase.ajouterLivre("ISBN-3", "Clean Code", "Uncle Bob");
+        Book b1 = bookUseCase.ajouterLivre("ISBN-1", "Introduction to TDD", "Kent Beck", Categorie.TOUS_PUBLICS);
+        Book b2 = bookUseCase.ajouterLivre("ISBN-2", "Domain Driven Design", "Eric Evans", Categorie.ADULTE);
+        Book b3 = bookUseCase.ajouterLivre("ISBN-3", "Clean Code", "Uncle Bob", Categorie.TOUS_PUBLICS);
 
         // 3. Initial Loans
         loanUseCase.emprunter(a1.getId(), b1.getId()); // Emprunt en cours (normal)

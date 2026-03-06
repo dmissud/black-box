@@ -2,6 +2,7 @@ package org.example.biblio.application;
 
 import org.example.biblio.application.stubs.InMemoryBookStub;
 import org.example.biblio.domain.Book;
+import org.example.biblio.domain.Categorie;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -22,7 +23,7 @@ class BookUseCaseBBTest {
     @Test
     void shouldAddBook() {
         // Act
-        Book book = bookService.ajouterLivre("ISBN-123", "TDD en Java", "Auteur X");
+        Book book = bookService.ajouterLivre("ISBN-123", "TDD en Java", "Auteur X", Categorie.TOUS_PUBLICS);
 
         // Assert
         assertThat(book.getId()).isNotNull();
@@ -32,10 +33,10 @@ class BookUseCaseBBTest {
     @Test
     void shouldThrowExceptionIfIsbnExists() {
         // Arrange
-        bookService.ajouterLivre("ISBN-123", "TDD en Java", "Auteur X");
+        bookService.ajouterLivre("ISBN-123", "TDD en Java", "Auteur X", Categorie.TOUS_PUBLICS);
 
         // Act & Assert
-        assertThatThrownBy(() -> bookService.ajouterLivre("ISBN-123", "Autre Livre", "Autre Auteur"))
+        assertThatThrownBy(() -> bookService.ajouterLivre("ISBN-123", "Autre Livre", "Autre Auteur", Categorie.TOUS_PUBLICS))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }

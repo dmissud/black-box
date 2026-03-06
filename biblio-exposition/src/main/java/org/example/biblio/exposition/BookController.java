@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.example.biblio.application.ports.in.BookUseCase;
 import org.example.biblio.application.ports.in.LoanUseCase;
 import org.example.biblio.domain.Book;
+import org.example.biblio.domain.Categorie;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,7 +18,7 @@ public class BookController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Book ajouter(@RequestBody BookRequest request) {
-        return bookUseCase.ajouterLivre(request.getIsbn(), request.getTitre(), request.getAuteur());
+        return bookUseCase.ajouterLivre(request.getIsbn(), request.getTitre(), request.getAuteur(), request.getCategorie());
     }
 
     @GetMapping
@@ -52,5 +53,6 @@ public class BookController {
         private String isbn;
         private String titre;
         private String auteur;
+        private Categorie categorie;
     }
 }
