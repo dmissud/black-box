@@ -25,8 +25,8 @@ public class DataSeeder implements CommandLineRunner {
         System.out.println("Seeding data...");
 
         // 1. Adherents
-        Adherent a1 = adherentUseCase.inscrire("Alice", "alice@example.com", 20);
-        Adherent a2 = adherentUseCase.inscrire("Bob", "bob@example.com", 30);
+        Adherent a1 = adherentUseCase.inscrire("Alice", "alice@example.com", 20, null);
+        Adherent a2 = adherentUseCase.inscrire("Bob", "bob@example.com", 30, null);
 
         // 2. Books
         Book b1 = bookUseCase.ajouterLivre("ISBN-1", "Introduction to TDD", "Kent Beck", Categorie.TOUS_PUBLICS);

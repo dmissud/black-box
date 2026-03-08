@@ -17,8 +17,13 @@ public class AdherentService implements AdherentUseCase {
 
     @Override
     @Transactional
-    public Adherent inscrire(String nom, String email, int age) {
-        Adherent adherent = new Adherent(nom, email, age);
+    public Adherent inscrire(String nom, String email, int age, String emailParent) {
+        Adherent parent = null;
+        if (emailParent != null && !emailParent.isBlank()) {
+            parent = adherentPort.findByEmail(emailParent)
+                    .orElseThrow(() -> new IllegalArgumentException("Parent introuvable."));
+        }
+        Adherent adherent = new Adherent(nom, email, age, parent);
         return adherentPort.save(adherent);
     }
 

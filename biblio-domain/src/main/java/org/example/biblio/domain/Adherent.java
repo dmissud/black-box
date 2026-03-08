@@ -17,23 +17,32 @@ public class Adherent {
     private String nom;
     private String email;
     private int age;
+    private Adherent adulteResponsable;
 
     public Adherent(String nom, String email, int age) {
-        validate(nom, email, age);
+        this(nom, email, age, null);
+    }
+
+    public Adherent(String nom, String email, int age, Adherent adulteResponsable) {
+        validate(nom, email, age, adulteResponsable);
         this.nom = nom;
         this.email = email;
         this.age = age;
+        this.adulteResponsable = adulteResponsable;
     }
 
-    private void validate(String nom, String email, int age) {
+    private void validate(String nom, String email, int age, Adherent adulteResponsable) {
         if (nom == null || nom.isBlank()) {
             throw new IllegalArgumentException("Le nom est obligatoire.");
         }
         if (email == null || !email.contains("@")) {
             throw new IllegalArgumentException("L'email est invalide.");
         }
-        if (age < 18) {
-            throw new IllegalArgumentException("L'adhérent doit être majeur pour une inscription standard.");
+        if (age < 18 && adulteResponsable == null) {
+            throw new IllegalArgumentException("Un mineur doit être rattaché à un adulte responsable.");
+        }
+        if (adulteResponsable != null && adulteResponsable.getAge() < 18) {
+            throw new IllegalArgumentException("L'adulte responsable doit être majeur.");
         }
     }
 }

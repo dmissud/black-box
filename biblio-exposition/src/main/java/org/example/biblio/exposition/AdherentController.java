@@ -17,7 +17,7 @@ public class AdherentController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Adherent inscrire(@RequestBody AdherentRequest request) {
-        return adherentUseCase.inscrire(request.getNom(), request.getEmail(), request.getAge());
+        return adherentUseCase.inscrire(request.getNom(), request.getEmail(), request.getAge(), request.getEmailParent());
     }
 
     @GetMapping
@@ -47,5 +47,6 @@ public class AdherentController {
         private String nom;
         private String email;
         private int age;
+        private String emailParent;
     }
 }
