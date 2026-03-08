@@ -51,6 +51,14 @@ public class InMemoryLoanStub implements LoanPort {
                 .toList();
     }
 
+    @Override
+    public boolean hasOverdueLoans(Long adherentId, LocalDate referenceDate) {
+        return loans.values().stream()
+                .anyMatch(l -> l.getAdherent().getId().equals(adherentId) 
+                            && l.getDateRetourEffective() == null 
+                            && l.getDateRetourPrevue().isBefore(referenceDate));
+    }
+
     // --- Méthodes de vérification pour les tests ---
     public void assertHasActiveLoan(Long adherentId, Long bookId) {
         boolean hasActive = findByAdherentId(adherentId).stream()

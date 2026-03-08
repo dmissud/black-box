@@ -12,4 +12,5 @@ public interface LoanJpaRepository extends JpaRepository<Loan, Long> {
     List<Loan> findByBookId(Long bookId);
     List<Loan> findByAdherentId(Long adherentId);
     List<Loan> findByDateRetourEffectiveIsNullAndDateRetourPrevueBefore(LocalDate date);
+    boolean existsByAdherentIdAndDateRetourEffectiveIsNullAndDateRetourPrevueBefore(Long adherentId, LocalDate date);
 }

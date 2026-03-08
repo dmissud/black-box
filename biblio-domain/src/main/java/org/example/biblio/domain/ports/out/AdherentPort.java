@@ -11,4 +11,5 @@ public interface AdherentPort {
     Optional<Adherent> findById(Long id);
     Optional<Adherent> findByEmail(String email);
     boolean existsByEmail(String email);
+    List<Adherent> findByAdulteResponsableId(Long parentId);
 }

@@ -38,4 +38,9 @@ public class LoanDatabaseAdapter implements LoanPort {
     public List<Loan> findByDateRetourEffectiveIsNullAndDateRetourPrevueBefore(LocalDate date) {
         return repository.findByDateRetourEffectiveIsNullAndDateRetourPrevueBefore(date);
     }
+
+    @Override
+    public boolean hasOverdueLoans(Long adherentId, LocalDate referenceDate) {
+        return repository.existsByAdherentIdAndDateRetourEffectiveIsNullAndDateRetourPrevueBefore(adherentId, referenceDate);
+    }
 }

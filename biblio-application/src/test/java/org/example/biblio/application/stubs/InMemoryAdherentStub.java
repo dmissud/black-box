@@ -46,6 +46,13 @@ public class InMemoryAdherentStub implements AdherentPort {
         return findByEmail(email).isPresent();
     }
 
+    @Override
+    public List<Adherent> findByAdulteResponsableId(Long parentId) {
+        return adherents.values().stream()
+                .filter(a -> a.getAdulteResponsable() != null && a.getAdulteResponsable().getId().equals(parentId))
+                .toList();
+    }
+
     // --- Méthodes de vérification pour les tests ---
     public void assertContainsAdherentWithEmail(String email) {
         if (!existsByEmail(email)) {

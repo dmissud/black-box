@@ -61,4 +61,24 @@ class LoanUseCaseBBTest {
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessage("Un mineur ne peut pas emprunter un livre pour adulte.");
     }
+
+    @Test
+    void shouldThrowExceptionWhenAdultBorrowsButChildHasOverdueLoan() {
+        // Arrange
+        Adherent parent = adherentStub.save(new Adherent("Parent", "parent@example.com", 45));
+        Adherent minor = adherentStub.save(new Adherent("Enfant", "enfant@example.com", 14, parent));
+        Book b = bookStub.save(new Book("ISBN-20", "Titre", "Auteur", Categorie.TOUS_PUBLICS));
+        Book b2 = bookStub.save(new Book("ISBN-21", "Titre2", "Auteur", Categorie.TOUS_PUBLICS));
+
+        // Create an overdue loan for the child
+        Loan overdueLoan = new Loan(minor, b2, java.time.LocalDate.now().minusDays(30)); 
+        loanStub.save(overdueLoan);
+
+        // Act & Assert
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> 
+            loanService.emprunter(parent.getId(), b.getId())
+        )
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessage("Emprunt refusé : un mineur à charge a un emprunt en retard.");
+    }
 }

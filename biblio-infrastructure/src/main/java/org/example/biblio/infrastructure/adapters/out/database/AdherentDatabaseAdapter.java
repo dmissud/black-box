@@ -37,4 +37,9 @@ public class AdherentDatabaseAdapter implements AdherentPort {
     public boolean existsByEmail(String email) {
         return repository.existsByEmail(email);
     }
+
+    @Override
+    public List<Adherent> findByAdulteResponsableId(Long parentId) {
+        return repository.findByAdulteResponsableId(parentId);
+    }
 }

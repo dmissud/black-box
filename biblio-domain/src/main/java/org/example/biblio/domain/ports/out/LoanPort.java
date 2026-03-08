@@ -12,4 +12,5 @@ public interface LoanPort {
     List<Loan> findByBookId(Long bookId);
     List<Loan> findByAdherentId(Long adherentId);
     List<Loan> findByDateRetourEffectiveIsNullAndDateRetourPrevueBefore(LocalDate date);
+    boolean hasOverdueLoans(Long adherentId, LocalDate referenceDate);
 }

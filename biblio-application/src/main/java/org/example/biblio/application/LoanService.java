@@ -39,6 +39,13 @@ public class LoanService implements LoanUseCase {
             throw new IllegalArgumentException("Un mineur ne peut pas emprunter un livre pour adulte.");
         }
 
+        java.util.List<Adherent> children = adherentPort.findByAdulteResponsableId(adherentId);
+        for (Adherent child : children) {
+            if (loanPort.hasOverdueLoans(child.getId(), dateEmprunt)) {
+                throw new IllegalArgumentException("Emprunt refusé : un mineur à charge a un emprunt en retard.");
+            }
+        }
+
         Loan loan = new Loan(adherent, book, dateEmprunt);
         return loanPort.save(loan);
     }
