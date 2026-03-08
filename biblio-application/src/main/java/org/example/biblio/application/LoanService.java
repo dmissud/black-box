@@ -35,6 +35,10 @@ public class LoanService implements LoanUseCase {
         Book book = bookPort.findById(bookId)
                 .orElseThrow(() -> new IllegalArgumentException("Livre non trouvé."));
         
+        if (!adherent.peutEmprunter(book)) {
+            throw new IllegalArgumentException("Un mineur ne peut pas emprunter un livre pour adulte.");
+        }
+
         Loan loan = new Loan(adherent, book, dateEmprunt);
         return loanPort.save(loan);
     }

@@ -45,4 +45,11 @@ public class Adherent {
             throw new IllegalArgumentException("L'adulte responsable doit être majeur.");
         }
     }
+
+    public boolean peutEmprunter(Book livre) {
+        if (this.age < 18 && livre.getCategorie() == Categorie.ADULTE) {
+            return false;
+        }
+        return true;
+    }
 }

@@ -46,4 +46,19 @@ class LoanUseCaseBBTest {
         // Assert
         loanStub.assertLoanIsReturned(loan.getId());
     }
+
+    @Test
+    void shouldThrowExceptionWhenMinorBorrowsAdultBook() {
+        // Arrange : Stub initialization with Adulte, Mineur, and Book ADULTE
+        Adherent parent = adherentStub.save(new Adherent("Parent", "parent@example.com", 45));
+        Adherent minor = adherentStub.save(new Adherent("Enfant", "enfant@example.com", 14, parent));
+        Book adultBook = bookStub.save(new Book("ISBN-18", "Titre Adulte", "Auteur", Categorie.ADULTE));
+
+        // Act & Assert
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> 
+            loanService.emprunter(minor.getId(), adultBook.getId())
+        )
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessage("Un mineur ne peut pas emprunter un livre pour adulte.");
+    }
 }
